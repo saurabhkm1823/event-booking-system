@@ -1,5 +1,5 @@
-import { ConflictException } from '@nestjs/common';
-import { hash } from 'bcryptjs';
+import { ConflictException, UnauthorizedException } from '@nestjs/common';
+import { compare, hash } from 'bcryptjs';
 
 export interface User {
   id: number;
@@ -33,7 +33,12 @@ export class AuthService {
     return { id, email, role };
   }
 
-  async login(_email: string, _password: string): Promise<{ accessToken: string }> {
-    throw new Error('Not implemented');
+  async login(email: string, password: string): Promise<{ accessToken: string }> {
+    const user = await this.users.findByEmail(email);
+    // Same error for both cases, so callers cannot discover which emails exist.
+    if (!user || !(await compare(password, user.passwordHash))) {
+      throw new UnauthorizedException('Invalid email or password');
+    }
+    return { accessToken: await this.tokens.signAsync({ sub: user.id, role: user.role }) };
   }
 }
