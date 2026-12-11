@@ -1,4 +1,18 @@
 import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
 
-@Module({})
+@Module({
+  imports: [
+    TypeOrmModule.forRootAsync({
+      useFactory: () => ({
+        type: 'better-sqlite3' as const,
+        database: process.env.DB_PATH ?? 'database.sqlite',
+        autoLoadEntities: true,
+        synchronize: true, // creates tables automatically; use migrations in production
+      }),
+    }),
+    AuthModule,
+  ],
+})
 export class AppModule {}
