@@ -18,6 +18,7 @@ import { UserEntity } from './user.entity';
     }),
   ],
   controllers: [AuthController],
+  exports: [JwtModule],
   providers: [
     TypeOrmUserRepository,
     {
