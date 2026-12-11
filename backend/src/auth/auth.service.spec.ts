@@ -10,7 +10,7 @@ describe('AuthService.register', () => {
       findByEmail: jest.fn().mockResolvedValue(null),
       create: jest.fn(async (user) => ({ id: 1, ...user })),
     };
-    service = new AuthService(users);
+    service = new AuthService(users, { signAsync: jest.fn() });
   });
 
   it('creates a normal user and never returns the password hash', async () => {

@@ -14,8 +14,15 @@ export interface UserRepository {
   create(user: Omit<User, 'id'>): Promise<User>;
 }
 
+export interface TokenSigner {
+  signAsync(payload: { sub: number; role: User['role'] }): Promise<string>;
+}
+
 export class AuthService {
-  constructor(private readonly users: UserRepository) {}
+  constructor(
+    private readonly users: UserRepository,
+    private readonly tokens: TokenSigner,
+  ) {}
 
   async register(email: string, password: string): Promise<Omit<User, 'passwordHash'>> {
     if (await this.users.findByEmail(email)) {
@@ -24,5 +31,9 @@ export class AuthService {
     const passwordHash = await hash(password, 10);
     const { id, role } = await this.users.create({ email, passwordHash, role: 'user' });
     return { id, email, role };
+  }
+
+  async login(_email: string, _password: string): Promise<{ accessToken: string }> {
+    throw new Error('Not implemented');
   }
 }
