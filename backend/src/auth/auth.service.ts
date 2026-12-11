@@ -1,3 +1,6 @@
+import { ConflictException } from '@nestjs/common';
+import { hash } from 'bcryptjs';
+
 export interface User {
   id: number;
   email: string;
@@ -14,7 +17,12 @@ export interface UserRepository {
 export class AuthService {
   constructor(private readonly users: UserRepository) {}
 
-  async register(_email: string, _password: string): Promise<Omit<User, 'passwordHash'>> {
-    throw new Error('Not implemented');
+  async register(email: string, password: string): Promise<Omit<User, 'passwordHash'>> {
+    if (await this.users.findByEmail(email)) {
+      throw new ConflictException('Email is already registered');
+    }
+    const passwordHash = await hash(password, 10);
+    const { id, role } = await this.users.create({ email, passwordHash, role: 'user' });
+    return { id, email, role };
   }
 }
