@@ -197,7 +197,7 @@ The frontend was built after the backend and has **no automated tests yet**. It 
 **Reflection:**
 <!-- Write this in your own words before submitting: what AI sped up, what you had to check or fix yourself, what you learned about NestJS/TDD, and what you would do differently. -->
 
-TODO: I had two days to complete the assessment, so I used Claude to speed up the work. I gave it the assessment PDF and asked it to read it, and we then planned the work together: the stack, the endpoints, the business rules and the order of the steps.
+I had two days to complete the assessment, so I used Claude to speed up the work. I gave it the assessment PDF and asked it to read it, and we then planned the work together: the stack, the endpoints, the business rules and the order of the steps.
 
 My previous backend experience is with Spring Boot, which this assessment does not allow. Claude suggested NestJS with TypeScript, because its controllers, services, guards and validation work in a similar way. Those similarities helped me follow the code Claude wrote while I learned the framework.
 
