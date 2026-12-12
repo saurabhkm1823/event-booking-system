@@ -17,6 +17,6 @@ import { TypeOrmEventRepository } from './typeorm-event.repository';
       useFactory: (repo: TypeOrmEventRepository) => new EventsService(repo),
     },
   ],
-  exports: [EventsService],
+  exports: [EventsService, TypeOrmEventRepository],
 })
 export class EventsModule {}

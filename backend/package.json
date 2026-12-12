@@ -5,7 +5,8 @@
   "scripts": {
     "test": "jest",
     "test:cov": "jest --coverage",
-    "start": "tsc -p tsconfig.build.json && node dist/main.js"
+    "start": "tsc -p tsconfig.build.json && node dist/main.js",
+    "seed": "tsc -p tsconfig.build.json && node dist/seed.js"
   },
   "jest": {
     "testEnvironment": "node",
